@@ -71,19 +71,43 @@ class ReportDisplayMissingValueTest {
 
     @Test
     @DisplayName("A null or blank text shows 'No [heading] recorded'")
-    void missingTextIsDescribed() {
+    void nullTextIsDescribed() {
         // Null, empty, and whitespace-only strings should all be treated as missing
         assertShows(DISTRICT, null, "No district recorded");
+    }
+
+    @Test
+    @DisplayName("A null or blank text shows 'No [heading] recorded'")
+    void emptyTextIsDescribed() {
+        // Null, empty, and whitespace-only strings should all be treated as missing
         assertShows(DISTRICT, "", "No district recorded");
+    }
+
+    @Test
+    @DisplayName("A null or blank text shows 'No [heading] recorded'")
+    void blankTextIsDescribed() {
+        // Null, empty, and whitespace-only strings should all be treated as missing
         assertShows(DISTRICT, "   ", "No district recorded");
     }
 
     @Test
     @DisplayName("A text that is only a dash shows 'No [heading] recorded'")
-    void dashPlaceholderIsDescribed() {
+    void hyphenPlaceholderIsDescribed() {
         // Hyphen, en-dash (\u2013), and em-dash (\u2014) placeholders show missing text
         assertShows(DISTRICT, "-", "No district recorded");
+    }
+
+    @Test
+    @DisplayName("A text that is only a dash shows 'No [heading] recorded'")
+    void enDashPlaceholderIsDescribed() {
+        // Hyphen, en-dash (\u2013), and em-dash (\u2014) placeholders show missing text
         assertShows(DISTRICT, "\u2013", "No district recorded");
+    }
+
+    @Test
+    @DisplayName("A text that is only a dash shows 'No [heading] recorded'")
+    void emDashPlaceholderIsDescribed() {
+        // Hyphen, en-dash (\u2013), and em-dash (\u2014) placeholders show missing text
         assertShows(DISTRICT, "\u2014", "No district recorded");
     }
 
@@ -92,6 +116,12 @@ class ReportDisplayMissingValueTest {
     void textWithDashIsKept() {
         // Valid names containing a dash (such as "Saint-Denis") should not be replaced
         assertShows(DISTRICT, "Saint-Denis", "Saint-Denis");
+    }
+
+    @Test
+    @DisplayName("A text that merely contains a dash is kept")
+    void textWithDashDoesNotShowMissingText() {
+        // Valid names containing a dash (such as "Saint-Denis") should not be replaced
         assertDoesNotShow(DISTRICT, "Saint-Denis", "No district recorded");
     }
 
@@ -106,6 +136,12 @@ class ReportDisplayMissingValueTest {
     void realPopulationIsKept() {
         // Non-zero population values are formatted with grouping commas
         assertShows(Column.population(), 1500L, "1,500");
+    }
+
+    @Test
+    @DisplayName("A real population is formatted as a number")
+    void realPopulationDoesNotShowMissingText() {
+        // Non-zero population values are formatted with grouping commas
         assertDoesNotShow(Column.population(), 1500L, "No population recorded");
     }
 

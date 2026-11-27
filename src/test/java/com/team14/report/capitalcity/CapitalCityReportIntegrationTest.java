@@ -23,8 +23,8 @@ class CapitalCityReportIntegrationTest {
     }
 
     @Test
-    @DisplayName("All capital cities are sorted by population, largest first")
-    void allCapitalCitiesAreSortedByPopulation() throws SQLException {
+    @DisplayName("All capital cities report returns at least one row")
+    void allCapitalCitiesReturnsRows() throws SQLException {
 
         ReportOutput output =
                 run(new AllCapitalCitiesInWorldReport());
@@ -35,6 +35,16 @@ class CapitalCityReportIntegrationTest {
                 populations.isEmpty(),
                 "All capital cities report should return at least one row"
         );
+    }
+
+    @Test
+    @DisplayName("All capital cities are sorted by population, largest first")
+    void allCapitalCitiesAreSortedByPopulation() throws SQLException {
+
+        ReportOutput output =
+                run(new AllCapitalCitiesInWorldReport());
+
+        List<String> populations = output.column("Population");
 
         for (int i = 1; i < populations.size(); i++) {
             assertTrue(

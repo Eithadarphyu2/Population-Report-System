@@ -105,14 +105,18 @@ class CapitalCityReportTest {
     }
 
     @Test
-    @DisplayName("Capital cities in a continent: a null or blank continent is rejected")
-    void capitalCitiesByContinentRejectsBlank() {
+    @DisplayName("Capital cities in a continent: a null continent is rejected")
+    void capitalCitiesByContinentRejectsNull() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CapitalCitiesByContinentReport((String) null),
                 "Null continent should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Capital cities in a continent: a blank continent is rejected")
+    void capitalCitiesByContinentRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CapitalCitiesByContinentReport("   "),
@@ -167,14 +171,18 @@ class CapitalCityReportTest {
     }
 
     @Test
-    @DisplayName("Capital cities in a region: a null or blank region is rejected")
-    void capitalCitiesByRegionRejectsBlank() {
+    @DisplayName("Capital cities in a region: a null region is rejected")
+    void capitalCitiesByRegionRejectsNull() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CapitalCitiesByRegionReport((String) null),
                 "Null region should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Capital cities in a region: a blank region is rejected")
+    void capitalCitiesByRegionRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CapitalCitiesByRegionReport("   "),
@@ -218,14 +226,18 @@ class CapitalCityReportTest {
     }
 
     @Test
-    @DisplayName("Top N capital cities worldwide: N must be greater than 0")
-    void topCapitalCitiesWorldwideRejectsBadN() {
+    @DisplayName("Top N capital cities worldwide: zero N is rejected")
+    void topCapitalCitiesWorldwideRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesWorldwideReport(0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N capital cities worldwide: negative N is rejected")
+    void topCapitalCitiesWorldwideRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesWorldwideReport(-1),
@@ -282,20 +294,28 @@ class CapitalCityReportTest {
     }
 
     @Test
-    @DisplayName("Top N capital cities in a continent: blank continent or bad N is rejected")
-    void topCapitalCitiesByContinentRejectsBadValues() {
+    @DisplayName("Top N capital cities in a continent: blank continent is rejected")
+    void topCapitalCitiesByContinentRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesByContinentReport("  ", 5),
                 "Blank continent should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N capital cities in a continent: zero N is rejected")
+    void topCapitalCitiesByContinentRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesByContinentReport("Asia", 0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N capital cities in a continent: negative N is rejected")
+    void topCapitalCitiesByContinentRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesByContinentReport("Asia", -1),
@@ -354,20 +374,28 @@ class CapitalCityReportTest {
     }
 
     @Test
-    @DisplayName("Top N capital cities in a region: blank region or bad N is rejected")
-    void topCapitalCitiesByRegionRejectsBadValues() {
+    @DisplayName("Top N capital cities in a region: blank region is rejected")
+    void topCapitalCitiesByRegionRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesByRegionReport("  ", 5),
                 "Blank region should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N capital cities in a region: zero N is rejected")
+    void topCapitalCitiesByRegionRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesByRegionReport("Caribbean", 0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N capital cities in a region: negative N is rejected")
+    void topCapitalCitiesByRegionRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCapitalCitiesByRegionReport("Caribbean", -1),
@@ -402,8 +430,8 @@ class CapitalCityReportTest {
     // ------------------------------------------- shared CapitalCityReport code
 
     @Test
-    @DisplayName("Capital city reports show the required report columns")
-    void capitalCityColumns() {
+    @DisplayName("Capital city reports show Name, Country, and Population columns")
+    void capitalCityColumnHeadings() {
 
         List<Column> columns =
                 ReportDefinition.columns(
@@ -415,12 +443,33 @@ class CapitalCityReportTest {
                 columns.stream().map(Column::heading).toList(),
                 "Capital city report should include Name, Country, and Population columns"
         );
+    }
+
+    @Test
+    @DisplayName("Capital city population column is right-aligned")
+    void capitalCityPopulationColumnAlignment() {
+
+        List<Column> columns =
+                ReportDefinition.columns(
+                        new AllCapitalCitiesInWorldReport()
+                );
 
         assertEquals(
                 Alignment.RIGHT,
                 columns.get(2).alignment(),
                 "Population column should be right-aligned"
         );
+    }
+
+    @Test
+    @DisplayName("Capital city population column treats zero as missing")
+    void capitalCityPopulationZeroIsMissing() {
+
+        List<Column> columns =
+                ReportDefinition.columns(
+                        new AllCapitalCitiesInWorldReport()
+                );
+
         assertTrue(
                 columns.get(2).zeroIsMissing(),
                 "Population column should treat zero as missing"
@@ -428,8 +477,8 @@ class CapitalCityReportTest {
     }
 
     @Test
-    @DisplayName("Capital city reports select from country and join city")
-    void capitalCitySelect() {
+    @DisplayName("Capital city query selects capital name, country name, and population")
+    void capitalCitySelectClause() {
 
         String select =
                 ReportDefinition.select(
@@ -442,11 +491,32 @@ class CapitalCityReportTest {
                 ),
                 "SQL query should select capital city name, country name, and population"
         );
+    }
+
+    @Test
+    @DisplayName("Capital city query selects from the country table")
+    void capitalCityFromCountryTable() {
+
+        String select =
+                ReportDefinition.select(
+                        new AllCapitalCitiesInWorldReport()
+                );
 
         assertTrue(
                 select.contains("FROM country c"),
                 "SQL query should select from the country table"
         );
+    }
+
+    @Test
+    @DisplayName("Capital city query joins city on country capital ID")
+    void capitalCityJoinsCityTable() {
+
+        String select =
+                ReportDefinition.select(
+                        new AllCapitalCitiesInWorldReport()
+                );
+
         assertTrue(
                 select.contains(
                         "JOIN city ci ON c.Capital = ci.ID"

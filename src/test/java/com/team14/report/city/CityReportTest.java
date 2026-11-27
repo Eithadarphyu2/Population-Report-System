@@ -105,14 +105,18 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Cities in a continent: a null or blank continent is rejected")
-    void citiesByContinentRejectsBlank() {
+    @DisplayName("Cities in a continent: a null continent is rejected")
+    void citiesByContinentRejectsNull() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByContinentReport((String) null),
                 "Null continent should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Cities in a continent: a blank continent is rejected")
+    void citiesByContinentRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByContinentReport("   "),
@@ -169,14 +173,18 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Cities in a country: a null or blank country is rejected")
-    void citiesByCountryRejectsBlank() {
+    @DisplayName("Cities in a country: a null country is rejected")
+    void citiesByCountryRejectsNull() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByCountryReport((String) null),
                 "Null country should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Cities in a country: a blank country is rejected")
+    void citiesByCountryRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByCountryReport("   "),
@@ -232,14 +240,18 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Cities in a district: a null or blank district is rejected")
-    void citiesByDistrictRejectsBlank() {
+    @DisplayName("Cities in a district: a null district is rejected")
+    void citiesByDistrictRejectsNull() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByDistrictReport((String) null),
                 "Null district should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Cities in a district: a blank district is rejected")
+    void citiesByDistrictRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByDistrictReport("   "),
@@ -295,14 +307,18 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Cities in a region: a null or blank region is rejected")
-    void citiesByRegionRejectsBlank() {
+    @DisplayName("Cities in a region: a null region is rejected")
+    void citiesByRegionRejectsNull() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByRegionReport((String) null),
                 "Null region should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Cities in a region: a blank region is rejected")
+    void citiesByRegionRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new CitiesByRegionReport("   "),
@@ -346,14 +362,18 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Top N cities worldwide: N must be greater than 0")
-    void topCitiesWorldwideRejectsBadN() {
+    @DisplayName("Top N cities worldwide: zero N is rejected")
+    void topCitiesWorldwideRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByWorldwideReport(0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities worldwide: negative N is rejected")
+    void topCitiesWorldwideRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByWorldwideReport(-1),
@@ -410,20 +430,28 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Top N cities in a continent: blank continent or bad N is rejected")
-    void topCitiesByContinentRejectsBadValues() {
+    @DisplayName("Top N cities in a continent: blank continent is rejected")
+    void topCitiesByContinentRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByContinentReport("  ", 5),
                 "Blank continent should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a continent: zero N is rejected")
+    void topCitiesByContinentRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByContinentReport("Asia", 0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a continent: negative N is rejected")
+    void topCitiesByContinentRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByContinentReport("Asia", -1),
@@ -482,20 +510,28 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Top N cities in a country: blank country or bad N is rejected")
-    void topCitiesByCountryRejectsBadValues() {
+    @DisplayName("Top N cities in a country: blank country is rejected")
+    void topCitiesByCountryRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByCountryReport("  ", 5),
                 "Blank country should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a country: zero N is rejected")
+    void topCitiesByCountryRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByCountryReport("Japan", 0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a country: negative N is rejected")
+    void topCitiesByCountryRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByCountryReport("Japan", -1),
@@ -554,20 +590,28 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Top N cities in a district: blank district or bad N is rejected")
-    void topCitiesByDistrictRejectsBadValues() {
+    @DisplayName("Top N cities in a district: blank district is rejected")
+    void topCitiesByDistrictRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByDistrictReport("  ", 5),
                 "Blank district should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a district: zero N is rejected")
+    void topCitiesByDistrictRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByDistrictReport("England", 0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a district: negative N is rejected")
+    void topCitiesByDistrictRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByDistrictReport("England", -1),
@@ -626,20 +670,28 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("Top N cities in a region: blank region or bad N is rejected")
-    void topCitiesByRegionRejectsBadValues() {
+    @DisplayName("Top N cities in a region: blank region is rejected")
+    void topCitiesByRegionRejectsBlank() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByRegionReport("  ", 5),
                 "Blank region should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a region: zero N is rejected")
+    void topCitiesByRegionRejectsZero() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByRegionReport("Caribbean", 0),
                 "Zero limit should be rejected"
         );
+    }
 
+    @Test
+    @DisplayName("Top N cities in a region: negative N is rejected")
+    void topCitiesByRegionRejectsNegative() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new TopCitiesByRegionReport("Caribbean", -1),
@@ -674,8 +726,8 @@ class CityReportTest {
     // ------------------------------------------- shared CityReport code
 
     @Test
-    @DisplayName("City reports show the required report columns")
-    void cityColumns() {
+    @DisplayName("City reports show Name, Country, District, and Population columns")
+    void cityColumnHeadings() {
 
         List<Column> columns =
                 ReportDefinition.columns(new AllCitiesInWorldReport());
@@ -685,12 +737,29 @@ class CityReportTest {
                 columns.stream().map(Column::heading).toList(),
                 "City report should include Name, Country, District, and Population columns"
         );
+    }
+
+    @Test
+    @DisplayName("City population column is right-aligned")
+    void cityPopulationColumnAlignment() {
+
+        List<Column> columns =
+                ReportDefinition.columns(new AllCitiesInWorldReport());
 
         assertEquals(
                 Alignment.RIGHT,
                 columns.get(3).alignment(),
                 "Population column should be right-aligned"
         );
+    }
+
+    @Test
+    @DisplayName("City population column treats zero as missing")
+    void cityPopulationZeroIsMissing() {
+
+        List<Column> columns =
+                ReportDefinition.columns(new AllCitiesInWorldReport());
+
         assertTrue(
                 columns.get(3).zeroIsMissing(),
                 "Population column should treat zero as missing"
@@ -698,8 +767,8 @@ class CityReportTest {
     }
 
     @Test
-    @DisplayName("City reports select from city and join country")
-    void citySelect() {
+    @DisplayName("City query starts by selecting city name and country name")
+    void citySelectStartsWithNameAndCountry() {
 
         String select =
                 ReportDefinition.select(new AllCitiesInWorldReport());
@@ -710,15 +779,41 @@ class CityReportTest {
                 ),
                 "SQL query should select city name and country name"
         );
+    }
+
+    @Test
+    @DisplayName("City query selects city district and population")
+    void citySelectIncludesDistrictAndPopulation() {
+
+        String select =
+                ReportDefinition.select(new AllCitiesInWorldReport());
 
         assertTrue(
                 select.contains("ci.District, ci.Population"),
                 "SQL query should select city district and population"
         );
+    }
+
+    @Test
+    @DisplayName("City query selects from the city table")
+    void citySelectFromCityTable() {
+
+        String select =
+                ReportDefinition.select(new AllCitiesInWorldReport());
+
         assertTrue(
                 select.contains("FROM city ci"),
                 "SQL query should select from the city table"
         );
+    }
+
+    @Test
+    @DisplayName("City query joins the country table on country code")
+    void citySelectJoinsCountryTable() {
+
+        String select =
+                ReportDefinition.select(new AllCitiesInWorldReport());
+
         assertTrue(
                 select.contains(
                         "JOIN country c ON ci.CountryCode = c.Code"

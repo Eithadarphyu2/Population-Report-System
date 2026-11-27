@@ -9,9 +9,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Unit tests for the shared parameter checks used by the report constructors.
@@ -41,32 +41,46 @@ class ValidationTest {
     }
 
     @Test
-    @DisplayName("requireText rejects null and names the field")
-    void requireTextRejectsNull() {
-
-        IllegalArgumentException error = assertThrows(
+    @DisplayName("requireText throws IllegalArgumentException for null")
+    void requireTextThrowsOnNull() {
+        assertThrows(
                 IllegalArgumentException.class,
                 () -> Validation.requireText(null, "Continent"),
                 "Null text should throw IllegalArgumentException"
         );
+    }
+
+    @Test
+    @DisplayName("requireText includes field name in null error message")
+    void requireTextNullMessageNamesField() {
+
+        String message = null;
+        try {
+            Validation.requireText(null, "Continent");
+        } catch (IllegalArgumentException error) {
+            message = error.getMessage();
+        }
 
         assertEquals(
                 "Continent cannot be empty.",
-                error.getMessage(),
+                message,
                 "Error message should name the empty field"
         );
     }
 
     @Test
-    @DisplayName("requireText rejects empty and blank text")
-    void requireTextRejectsBlank() {
-
+    @DisplayName("requireText rejects empty text")
+    void requireTextRejectsEmpty() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> Validation.requireText("", "Region"),
                 "Empty text should throw IllegalArgumentException"
         );
+    }
 
+    @Test
+    @DisplayName("requireText rejects blank text")
+    void requireTextRejectsWhitespace() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> Validation.requireText("   ", "Region"),
@@ -77,13 +91,18 @@ class ValidationTest {
     // ----------------------------------------------------------- requirePositive
 
     @Test
-    @DisplayName("requirePositive returns a number greater than 0")
-    void requirePositiveReturnsPositiveNumber() {
+    @DisplayName("requirePositive accepts 1")
+    void requirePositiveAcceptsOne() {
         assertEquals(
                 1,
                 Validation.requirePositive(1, "N"),
                 "Smallest positive integer (1) should be accepted"
         );
+    }
+
+    @Test
+    @DisplayName("requirePositive returns a larger positive number unchanged")
+    void requirePositiveReturnsLargerNumber() {
         assertEquals(
                 50,
                 Validation.requirePositive(50, "N"),
@@ -92,18 +111,29 @@ class ValidationTest {
     }
 
     @Test
-    @DisplayName("requirePositive rejects 0 and names the field")
-    void requirePositiveRejectsZero() {
-
-        IllegalArgumentException error = assertThrows(
+    @DisplayName("requirePositive throws IllegalArgumentException for 0")
+    void requirePositiveThrowsOnZero() {
+        assertThrows(
                 IllegalArgumentException.class,
                 () -> Validation.requirePositive(0, "Number of cities"),
                 "Zero should throw IllegalArgumentException"
         );
+    }
+
+    @Test
+    @DisplayName("requirePositive includes field name in zero error message")
+    void requirePositiveZeroMessageNamesField() {
+
+        String message = null;
+        try {
+            Validation.requirePositive(0, "Number of cities");
+        } catch (IllegalArgumentException error) {
+            message = error.getMessage();
+        }
 
         assertEquals(
                 "Number of cities must be greater than 0.",
-                error.getMessage(),
+                message,
                 "Error message should explain that the field must be greater than 0"
         );
     }
@@ -134,18 +164,29 @@ class ValidationTest {
     }
 
     @Test
-    @DisplayName("requireInput rejects null")
-    void requireInputRejectsNull() {
-
-        NullPointerException error = assertThrows(
+    @DisplayName("requireInput throws NullPointerException for null")
+    void requireInputThrowsOnNull() {
+        assertThrows(
                 NullPointerException.class,
                 () -> Validation.requireInput(null),
                 "Null user input should throw NullPointerException"
         );
+    }
+
+    @Test
+    @DisplayName("requireInput explains null input in error message")
+    void requireInputNullMessageExplainsFailure() {
+
+        String message = null;
+        try {
+            Validation.requireInput(null);
+        } catch (NullPointerException error) {
+            message = error.getMessage();
+        }
 
         assertEquals(
                 "User input cannot be null.",
-                error.getMessage(),
+                message,
                 "Error message should state that user input cannot be null"
         );
     }
@@ -160,14 +201,16 @@ class ValidationTest {
                 Validation.class.getDeclaredConstructor();
         constructor.setAccessible(true);
 
-        InvocationTargetException error = assertThrows(
-                InvocationTargetException.class,
-                constructor::newInstance,
-                "Validation constructor should throw when invoked via reflection"
-        );
+        Throwable cause = null;
+        try {
+            constructor.newInstance();
+        } catch (InvocationTargetException error) {
+            cause = error.getCause();
+        }
 
-        assertTrue(
-                error.getCause() instanceof UnsupportedOperationException,
+        assertInstanceOf(
+                UnsupportedOperationException.class,
+                cause,
                 "Validation constructor should fail with UnsupportedOperationException"
         );
     }
