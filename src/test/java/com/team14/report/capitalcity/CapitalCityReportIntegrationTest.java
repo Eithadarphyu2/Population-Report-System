@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CapitalCityReportIntegrationTest {
@@ -22,6 +23,21 @@ class CapitalCityReportIntegrationTest {
     }
 
     @Test
+    @DisplayName("All capital cities report returns at least one row")
+    void allCapitalCitiesReturnsRows() throws SQLException {
+
+        ReportOutput output =
+                run(new AllCapitalCitiesInWorldReport());
+
+        List<String> populations = output.column("Population");
+
+        assertFalse(
+                populations.isEmpty(),
+                "All capital cities report should return at least one row"
+        );
+    }
+
+    @Test
     @DisplayName("All capital cities are sorted by population, largest first")
     void allCapitalCitiesAreSortedByPopulation() throws SQLException {
 
@@ -29,8 +45,6 @@ class CapitalCityReportIntegrationTest {
                 run(new AllCapitalCitiesInWorldReport());
 
         List<String> populations = output.column("Population");
-
-        assertTrue(populations.size() > 0);
 
         for (int i = 1; i < populations.size(); i++) {
             assertTrue(
@@ -50,7 +64,11 @@ class CapitalCityReportIntegrationTest {
         ReportOutput output =
                 run(new TopCapitalCitiesWorldwideReport(topN));
 
-        assertEquals(topN, output.totalRecords());
+        assertEquals(
+                topN,
+                output.totalRecords(),
+                "Top N capital cities worldwide should return exactly N rows"
+        );
     }
 
     @Test
@@ -82,7 +100,11 @@ class CapitalCityReportIntegrationTest {
                 new TopCapitalCitiesByContinentReport("Europe", topN)
         );
 
-        assertEquals(topN, output.totalRecords());
+        assertEquals(
+                topN,
+                output.totalRecords(),
+                "Top N capital cities in Europe should return exactly N rows"
+        );
     }
 
     @Test
@@ -98,6 +120,10 @@ class CapitalCityReportIntegrationTest {
                 )
         );
 
-        assertEquals(topN, output.totalRecords());
+        assertEquals(
+                topN,
+                output.totalRecords(),
+                "Top N capital cities in Southern Europe should return exactly N rows"
+        );
     }
 }
