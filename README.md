@@ -1,12 +1,14 @@
 # Population Reporting System
 
-[![Java CI with Maven and Docker Compose](https://github.com/Eithadarphyu2/Population-Report-System/actions/workflows/main.yml/badge.svg)](https://github.com/Eithadarphyu2/Population-Report-System/actions/workflows/main.yml)
-
 [![Master Build](https://img.shields.io/github/actions/workflow/status/Eithadarphyu2/Population-Report-System/main.yml?branch=master&label=master%20build)](https://github.com/Eithadarphyu2/Population-Report-System/actions/workflows/main.yml?query=branch%3Amaster)
 
 [![Develop Build](https://img.shields.io/github/actions/workflow/status/Eithadarphyu2/Population-Report-System/main.yml?branch=develop&label=develop%20build)](https://github.com/Eithadarphyu2/Population-Report-System/actions/workflows/main.yml?query=branch%3Adevelop)
 
+[![Coverage](https://codecov.io/gh/Eithadarphyu2/Population-Report-System/branch/master/graph/badge.svg)](https://codecov.io/gh/Eithadarphyu2/Population-Report-System)
+
 [![Release](https://img.shields.io/github/v/release/Eithadarphyu2/Population-Report-System?include_prereleases)](https://github.com/Eithadarphyu2/Population-Report-System/releases)
+
+[![License](https://img.shields.io/github/license/Eithadarphyu2/Population-Report-System)](LICENSE)
 
 ## Project Overview
 
@@ -30,6 +32,9 @@ The system uses the MySQL `world` database to provide population reports for cou
 - Java 21
 - Maven
 - MySQL 8
+- JUnit 5 (unit and integration tests)
+- JaCoCo and Codecov (code coverage)
+- PMD (static code analysis)
 - Git & GitHub (GitFlow)
 - GitHub Actions
 - Docker & Docker Compose
@@ -50,9 +55,48 @@ The use-case diagram illustrates the main interactions between users and the Pop
 | [UC-05](use-case/UC-05-TotalPopulation.md) | Total Population | 26 - 31 |
 | [UC-06](use-case/UC-06-LanguagePopulationReport.md) | Language Report | 32 |
 
+## Testing and Code Quality
+
+| Level | Needs the database | What it checks | Command |
+|---|---|---|---|
+| Unit tests (`*Test`) | No | Display formatting, input checks, and the title, SQL and parameters of every report | `mvn test "-Dtest=!*IntegrationTest"` |
+| Integration tests (`*IntegrationTest`) | Yes (MySQL in Docker) | The database classes, every report against the `world` data, and the whole application | `mvn test` |
+
+- **Coverage:** JaCoCo measures the code covered by the tests, and Codecov shows the result in the coverage badge above.
+- **Code quality:** the code is checked with PMD in IntelliJ (Tools, Run PMD, Pre Defined, bestpractices). Findings are fixed, or kept with a reason where they are intended (for example, console output is the purpose of the report display).
+
+### PMD Analysis Examples
+
+PMD results before the fixes. The `SystemPrintln` findings are kept on purpose, because the application prints its reports to the console.
+
+![PMD results before the fixes](img/code-quality/pmd-bestpractices-before.png)
+
+| Example | PMD rule | Problem | Fix |
+|---|---|---|---|
+| 1 | `LiteralsFirstInComparisons` | `method.getName().equals("getString")` throws an error if the name is null | `"getString".equals(method.getName())` returns false instead |
+| 2 | `UseCollectionIsEmpty` | `assertTrue(populations.size() > 0)` is harder to read | `assertFalse(populations.isEmpty(), "The report should return at least one capital city")` |
+
+PMD results after the fixes:
+
+![PMD results after the fixes](img/code-quality/pmd-bestpractices-after.png)
+
+## Continuous Integration
+
+GitHub Actions runs three jobs on every push. Each job starts only when the previous one has passed.
+
+| Job | What it does |
+|---|---|
+| Unit tests | Runs the unit tests without a database |
+| Integration tests | Starts MySQL, waits until the data is loaded, runs all tests and uploads the coverage report |
+| Build and Docker | Builds the self-contained JAR, then builds and runs the Docker image |
+
+## Reporting Bugs
+
+Found a problem? [Report a bug](https://github.com/Eithadarphyu2/Population-Report-System/issues/new?template=bug_report.md) using the bug report template. Please describe the steps to reproduce it, what you expected, and what happened.
+
 ## Requirements Met
 
-16 out of 32 requirements have been implemented, representing **50% completion**.
+32 requirements of 32 have been implemented, which is 100%.
 
 ### 1. Country Reports
 
@@ -82,41 +126,41 @@ The use-case diagram illustrates the main interactions between users and the Pop
 
 ### 3. Capital City Reports
 
-| ID | Requirement | Status | Screenshot                                             |
-|---|---|--------|--------------------------------------------------------|
-| 17 | All capital cities in the world, ordered by population from largest to smallest. | Yes    | ![Requirement 17](img/capital-city-reports/req-17.png) |
-| 18 | All capital cities in a continent, ordered by population from largest to smallest. | Yes    | ![Requirement 18](img/capital-city-reports/req-18.png) |
-| 19 | All capital cities in a region, ordered by population from largest to smallest. | Yes    | ![Requirement 19](img/capital-city-reports/req-19.png) |
-| 20 | The top N most populated capital cities in the world, where N is provided by the user. | Yes    | ![Requirement 20](img/capital-city-reports/req-20.png) |
-| 21 | The top N most populated capital cities in a continent, where N is provided by the user. | Yes    | ![Requirement 21](img/capital-city-reports/req-21.png) |
-| 22 | The top N most populated capital cities in a region, where N is provided by the user. | Yes    | ![Requirement 22](img/capital-city-reports/req-22.png) |
+| ID | Requirement | Status | Screenshot |
+|---|---|---|---|
+| 17 | All capital cities in the world, ordered by population from largest to smallest. | Yes | ![Requirement 17](img/capital-city-reports/req-17.png) |
+| 18 | All capital cities in a continent, ordered by population from largest to smallest. | Yes | ![Requirement 18](img/capital-city-reports/req-18.png) |
+| 19 | All capital cities in a region, ordered by population from largest to smallest. | Yes | ![Requirement 19](img/capital-city-reports/req-19.png) |
+| 20 | The top N most populated capital cities in the world, where N is provided by the user. | Yes | ![Requirement 20](img/capital-city-reports/req-20.png) |
+| 21 | The top N most populated capital cities in a continent, where N is provided by the user. | Yes | ![Requirement 21](img/capital-city-reports/req-21.png) |
+| 22 | The top N most populated capital cities in a region, where N is provided by the user. | Yes | ![Requirement 22](img/capital-city-reports/req-22.png) |
 
 ### 4. Population Reports
 
 #### 4.1 Population Living in Cities and Outside Cities
 
-| ID | Requirement | Status | Screenshot                                           |
-|---|---|--------|------------------------------------------------------|
-| 23 | The population of people, people living in cities, and people not living in cities in each continent. | Yes    | ![Requirement 23](img/population-reports/req-23.png) |
-| 24 | The population of people, people living in cities, and people not living in cities in each region. | Yes    | ![Requirement 24](img/population-reports/req-24.png) |
-| 25 | The population of people, people living in cities, and people not living in cities in each country. | Yes    | ![Requirement 25](img/population-reports/req-25.png) |
+| ID | Requirement | Status | Screenshot |
+|---|---|---|---|
+| 23 | The population of people, people living in cities, and people not living in cities in each continent. | Yes | ![Requirement 23](img/population-reports/req-23.png) |
+| 24 | The population of people, people living in cities, and people not living in cities in each region. | Yes | ![Requirement 24](img/population-reports/req-24.png) |
+| 25 | The population of people, people living in cities, and people not living in cities in each country. | Yes | ![Requirement 25](img/population-reports/req-25.png) |
 
 #### 4.2 Total Population
 
-| ID | Requirement | Status | Screenshot                                           |
-|---|---|--------|------------------------------------------------------|
-| 26 | The population of the world. | Yes    | ![Requirement 26](img/population-reports/req-26.png) |
-| 27 | The population of a continent. | Yes    | ![Requirement 27](img/population-reports/req-27.png) |
-| 28 | The population of a region. | Yes    | ![Requirement 28](img/population-reports/req-28.png) |
-| 29 | The population of a country. | Yes    | ![Requirement 29](img/population-reports/req-29.png) |
-| 30 | The population of a district. | Yes    | ![Requirement 30](img/population-reports/req-30.png) |
-| 31 | The population of a city. | Yes    | ![Requirement 31](img/population-reports/req-31.png) |
+| ID | Requirement | Status | Screenshot |
+|---|---|---|---|
+| 26 | The population of the world. | Yes | ![Requirement 26](img/population-reports/req-26.png) |
+| 27 | The population of a continent. | Yes | ![Requirement 27](img/population-reports/req-27.png) |
+| 28 | The population of a region. | Yes | ![Requirement 28](img/population-reports/req-28.png) |
+| 29 | The population of a country. | Yes | ![Requirement 29](img/population-reports/req-29.png) |
+| 30 | The population of a district. | Yes | ![Requirement 30](img/population-reports/req-30.png) |
+| 31 | The population of a city. | Yes | ![Requirement 31](img/population-reports/req-31.png) |
 
 ### 5. Language Reports
 
 | ID | Requirement | Status | Screenshot |
 |---|---|---|---|
-| 32 | The number of people who speak Chinese, English, Hindi, Spanish, and Arabic, ordered from greatest to smallest, including the percentage of the world population. | No | |
+| 32 | The number of people who speak Chinese, English, Hindi, Spanish, and Arabic, ordered from greatest to smallest, including the percentage of the world population. | Yes | ![Requirement 32](img/language-report/req-32.png) |
 
 ## Project Management
 
@@ -139,6 +183,8 @@ All releases are listed on the [Releases page](https://github.com/Eithadarphyu2/
 | `Report/<name>` | Feature branches for report development. |
 | `use-case/<name>` | Feature branches for use case work. |
 | `project-setup/<name>` | Feature branches for project set-up. |
+| `feature/<name>` | Feature branches for tests and the pipeline. |
+| `code-quality` | Code quality work, such as the PMD fixes. |
 
 All changes reach `develop` and `master` through pull requests.
 
@@ -147,11 +193,11 @@ All changes reach `develop` and `master` through pull requests.
 The following table records individual contributions. The team agreed the scores before submission.
 
 | Matriculation Number | Code Review 1 | Code Review 2 |
-|---|---:|---:|
-| 40840502 | 16.73 | — |
-| 40840476 | 16.73 | — |
-| 40841070 | 16.37 | — |
-| 40841079 | 16.73 | — |
-| 40840491 | 16.73 | — |
-| 40840485 | 16.73 | — |
-| **Total** | **100** | **—** |
+|---|---:|--------------:|
+| 40840502 | 16.73 |         16.67 |
+| 40840476 | 16.73 |         16.67 |
+| 40841070 | 16.37 |         16.67 |
+| 40841079 | 16.73 |         16.67 |
+| 40840491 | 16.73 |         16.67 |
+| 40840485 | 16.73 |         16.67 |
+| **Total** | **100** |       **100** |
